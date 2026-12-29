@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja" data-source="snapshot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Try a SQLite query that distinguishes missing marks from zero scores. All records are fictional.">
+  <title>空欄は0点と同じ？</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a id="home" href="https://fengmc2001.github.io/ja/">Ziyin Wu　/　Projects</a>
+    <nav aria-label="Language"><button lang="ja" data-lang="ja" aria-pressed="true">日本語</button><button lang="en" data-lang="en" aria-pressed="false">English</button></nav>
+  </header>
+  <main>
+    <p id="demo">架空の成績表　/　SQLite</p>
+    <h1 id="title">空欄は0点と同じ？</h1>
+    <p id="intro">第1回の S01 と S02 は、読解がどちらも32点です。数学が空欄の S01 と、0点の S02 を比べてみてください。</p>
+    <section>
+      <form id="filters">
+        <label><span id="sessionLabel">試験</span><select name="session"><option value="1">第1回</option><option value="2">第2回</option></select></label>
+        <label><span id="schoolLabel">大学</span><select name="school"><option value="">すべて</option><option>A</option><option>B</option><option>C</option></select></label>
+        <label><span id="programLabel">専攻</span><select name="program"><option value="">すべて</option><option value="computing">情報</option><option value="design">デザイン</option><option value="languages">言語</option></select></label>
+        <label class="gap"><input type="checkbox" name="gaps" value="1"><span id="gapsLabel">空欄のある行のみ</span></label>
+        <button type="reset" id="reset">リセット</button>
+      </form>
+      <div class="stats" aria-live="polite" aria-atomic="true">
+        <div><span id="known">総点が確定した件数</span><strong id="count">…</strong></div>
+        <div><span id="completeLabel">2科目そろった人の平均</span><strong id="average">…</strong></div>
+        <div><span id="filledLabel">全員の空欄を0で埋めた場合</span><strong id="naive">…</strong></div>
+      </div>
+      <p id="status" role="status"></p>
+      <div class="scroll">
+        <table>
+          <caption id="caption">各科目は50点満点です。数字のない欄は未記録です。</caption>
+          <thead><tr>
+            <th scope="col">ID</th><th scope="col" id="group">大学・専攻</th>
+            <th scope="col" id="read">読解</th><th scope="col" id="math">数学</th>
+            <th scope="col" id="total">合計</th><th scope="col" id="zero">0で補完</th>
+          </tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <div class="foot">
+        <span id="source"></span>
+        <button type="button" id="save" disabled>CSV を保存</button>
+      </div>
+    </section>
+    <section class="why">
+      <h2 id="reason">2科目がそろったときだけ合計する</h2>
+      <p id="explain"></p>
+      <pre><code>CASE WHEN COUNT(score) = 2
+     THEN SUM(score)
+END AS total</code></pre>
+      <a id="query" href="https://github.com/Fengmc2001/sql_university_research-public/blob/main/query.sql">SQL 全文 ↗</a>
+      <a id="repo" href="https://github.com/Fengmc2001/sql_university_research-public">GitHub ↗</a>
+    </section>
+    <noscript>この例には JavaScript が必要です。 Please enable JavaScript to try the filters.</noscript>
+  </main>
+</body>
+</html>

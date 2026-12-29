@@ -1,0 +1,14 @@
+sample,school,program,round1,round1,round2,round2
+id,code,code,reading,math,reading,math
+S01,A,computing,32,,36,24
+S02,A,computing,32,0,27,14
+S03,A,design,0,0,24,18
+S04,A,languages,45,21,48,
+S05,B,computing,,34,33,39
+S06,B,design,24,31,,27
+S07,B,design,43,39,49,40
+S08,B,languages,32,22,31,0
+S09,C,computing,50,50,,
+S10,C,computing,,,0,50
+S11,C,design,21,26,26,38
+S12,C,languages,16,36,35,34
