@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Try a SQLite query that distinguishes missing marks from zero scores. All records are fictional.">
-  <title>空欄は0点と同じ？</title>
+  <title>空欄と0点を区別して平均を出す</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
@@ -14,8 +14,7 @@
     <nav aria-label="Language"><button lang="ja" data-lang="ja" aria-pressed="true">日本語</button><button lang="en" data-lang="en" aria-pressed="false">English</button></nav>
   </header>
   <main>
-    <p id="demo">架空の成績表　/　SQLite</p>
-    <h1 id="title">空欄は0点と同じ？</h1>
+    <div class="title"><h1 id="title">空欄と0点を区別して平均を出す</h1><p class="tag" id="demo">架空データ</p></div>
     <p id="intro">第1回の S01 と S02 は、読解がどちらも32点です。数学が空欄の S01 と、0点の S02 を比べてみてください。</p>
     <section>
       <form id="filters">

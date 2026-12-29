@@ -4,7 +4,7 @@ const form = $("filters");
 const usingAPI = document.documentElement.dataset.source === "api";
 const copy = {
   ja: {
-    demo:"架空の成績表　/　SQLite", title:"空欄は0点と同じ？",
+    demo:"架空データ", title:"空欄と0点を区別して平均を出す",
     intro:"第1回の S01 と S02 は、読解がどちらも32点です。数学が空欄の S01 と、0点の S02 を比べてみてください。",
     sessionLabel:"試験", schoolLabel:"大学", programLabel:"専攻", gapsLabel:"空欄のある行のみ", reset:"リセット",
     known:"総点が確定した件数", completeLabel:"2科目そろった人の平均", filledLabel:"全員の空欄を0で埋めた場合",
@@ -14,19 +14,19 @@ const copy = {
     explain:"COUNT(score) は0点を数え、空欄を数えません。ここでは2科目の得点がそろった人だけで総点の平均を出しています。右側では、空欄を0として全員を分母にしています。2つの平均は対象が異なります。記録がない理由はこのデータからは分かりません。"
   },
   en: {
-    demo:"Fictional records　/　SQLite", title:"When is a score really zero?",
-    intro:"In round 1, S01 and S02 both scored 32 in reading. The math score for S01 is blank. S02 scored zero. Compare their totals.",
+    demo:"Fictional data", title:"When is a score really zero?",
+    intro:"In session 1, S01 and S02 both scored 32 in reading. S01 has no math score, while S02 scored zero. Compare their totals.",
     sessionLabel:"Session", schoolLabel:"School", programLabel:"Program", gapsLabel:"Missing scores only", reset:"Reset",
     known:"Complete records", completeLabel:"Mean of complete totals", filledLabel:"Mean after filling blanks with zero",
     caption:"Each subject is worth 50 points. A dash means no score was recorded.", group:"School / field", read:"Reading", math:"Math", total:"Total", zero:"Zero-filled",
     source:usingAPI?"Flask runs the query against SQLite.":"This page shows results computed in SQLite at build time.",
     save:"Save CSV", reason:"A total requires two recorded scores", query:"Read the SQL ↗",
-    explain:"COUNT(score) counts a zero and skips a null. The first mean includes only people with both scores. The second replaces every missing mark with zero and includes everyone in the filter. The denominators differ. The data cannot tell us why a score is missing."
+    explain:"COUNT(score) counts a zero and skips a null. The first mean includes only people with both scores. The second replaces every missing mark with zero and includes everyone in the filter. The two means cover different people, and the data don’t say why a score is missing."
   }
 };
 const labels = {
   ja:{session:["第1回","第2回"],all:"すべて",computing:"情報",design:"デザイン",languages:"言語",none:"該当する行はありません。",error:"データを読み込めませんでした。"},
-  en:{session:["Round 1","Round 2"],all:"All",computing:"Computing",design:"Design",languages:"Languages",none:"No rows match these filters.",error:"Could not load scores."}
+  en:{session:["Session 1","Session 2"],all:"All",computing:"Computing",design:"Design",languages:"Languages",none:"No rows match these filters.",error:"Could not load scores."}
 };
 let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ja";
 let snapshot;
